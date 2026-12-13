@@ -1,0 +1,1323 @@
+<!DOCTYPE html><html class="dark" lang="ru"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Добро пожаловать — Repoin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#86a9ff',
+        'primary-hover': '#9ac2ff',
+        'on-primary': '#000000',
+        secondary: '#65d7dd',
+        neutral: '#111317',
+        accent: '#002c70',
+        surface: '#1e293b',
+        'on-surface': '#f8fafc',
+        'on-surface-variant': '#94a3b8',
+        'surface-dim': '#0f172a',
+        'surface-container': '#334155',
+        background: '#0f172a',
+        'text-primary': '#f8fafc',
+        'text-secondary': '#94a3b8',
+        'text-muted': '#64748b',
+        border: '#334155',
+        outline: '#334155',
+        'border-subtle': '#1e293b',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Hanken Grotesk"', 'sans-serif'],
+        display: ['"Hanken Grotesk"', 'sans-serif'],
+        headline: ['"Hanken Grotesk"', 'sans-serif'],
+        title: ['"Hanken Grotesk"', 'sans-serif'],
+        body: ['"Hanken Grotesk"', 'sans-serif'],
+        label: ['"Hanken Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    #gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 1;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatLogo {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.06);
+      }
+    }
+
+    .animate-entrance {
+      animation: fadeInUp 0.5s ease-out both;
+    }
+
+    .delay-100 { animation-delay: 0s; }
+    .delay-200 { animation-delay: 0s; }
+    .delay-300 { animation-delay: 0s; }
+
+    .animate-float-logo {
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+
+    .animate-pulse-ring {
+      animation: pulseRing 3.2s ease-in-out infinite;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-shake {
+      animation: shakeError 0.36s ease-in-out both;
+    }
+
+    @keyframes stepEnterFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes stepExitToLeft {
+      0% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+    }
+
+    @keyframes stepEnterFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes stepExitToRight {
+      0% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+    }
+
+    .step-enter-forward {
+      animation: stepEnterFromRight 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .step-exit-forward {
+      animation: stepExitToLeft 160ms cubic-bezier(0.4, 0, 1, 1) both;
+      pointer-events: none;
+    }
+
+    .step-enter-back {
+      animation: stepEnterFromLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .step-exit-back {
+      animation: stepExitToRight 160ms cubic-bezier(0.4, 0, 1, 1) both;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-entrance {
+        animation: none;
+      }
+      .animate-float-logo,
+      .animate-pulse-ring,
+      .animate-shake,
+      .step-enter-forward,
+      .step-exit-forward,
+      .step-enter-back,
+      .step-exit-back {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-neutral text-on-surface font-body min-h-[884px] flex flex-col relative overflow-x-hidden antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <canvas id="gl-canvas" width="390" height="884" aria-hidden="true"></canvas>
+
+  <main class="relative z-10 w-full max-w-[390px] mx-auto min-h-[884px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Step 1: Welcome -->
+    <div id="stepWelcome" class="flex-1 flex flex-col justify-between p-lg">
+      <!-- Top Spacer -->
+      <div class="pt-md" aria-hidden="true"></div>
+
+      <!-- Center Hero: Logo + Welcome Copy -->
+      <section class="flex flex-col items-center text-center gap-xl my-auto py-xl">
+        <!-- Logo Container -->
+        <div class="animate-entrance relative flex items-center justify-center">
+          <div class="animate-float-logo relative w-32 h-32 flex items-center justify-center rounded-xl">
+            <div class="animate-pulse-ring absolute inset-0 rounded-full border border-on-surface/20 shadow-[0_0_40px_rgba(248,250,252,0.1)] pointer-events-none"></div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCefbEIRbnUQPAKQTchwpQ6gL3JHim1lgxrgbQHhZMhRQjwHCEvmzEL8vWNSpt1OnQVXddsNMzvCeCtNuf1y8BCujBj5zeJUOYnktUmdBy3SCwwGyl7oh4bNXowqDWVt43KrvzlR-PSMvincKGHIqdCDi0xABvkOGzWB9-TI26MKuW68RzJs5Hmn0a5viHx9yDJ0F2mqPsO6i8-WjhZcFWEq-0231KRLH4SrXLlb8SOMieR9uA" alt="Логотип Repoin" class="w-24 h-24 object-contain brightness-0 invert relative z-10">
+          </div>
+        </div>
+
+        <!-- Welcome Text -->
+        <div class="animate-entrance flex flex-col items-center gap-sm">
+          <h1 class="font-headline text-display-lg-mobile text-on-surface tracking-tight text-balance">
+            <span data-design-text-token="display-lg-mobile">Добро пожаловать</span>
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-[280px]">
+            <span data-design-text-token="body-md">Быстрый и защищённый мессенджер Repoin для свободного общения без лишнего шума.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Bottom Actions -->
+      <footer class="animate-entrance w-full pb-md flex flex-col gap-md">
+        <button id="registerBtn" type="button" class="w-full bg-on-surface hover:bg-on-surface/90 text-neutral font-title text-title-lg py-4 px-lg rounded-xl transition-colors transition-transform duration-fast active:scale-[0.98] flex items-center justify-center gap-sm cursor-pointer shadow-lg">
+          <span data-design-text-token="title-lg">Зарегистрироваться</span>
+        </button>
+        <button id="loginBtn" type="button" class="w-full bg-neutral hover:bg-surface text-on-surface border border-on-surface/25 hover:border-on-surface/50 font-title text-title-lg py-4 px-lg rounded-xl transition-colors transition-transform duration-fast active:scale-[0.98] flex items-center justify-center gap-sm cursor-pointer">
+          <span data-design-text-token="title-lg">Войти</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Step 2: Phone Registration -->
+    <div id="stepPhone" hidden class="flex-1 flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <header class="flex items-center justify-between pt-xs">
+          <button id="phoneBackBtn" type="button" aria-label="Назад" class="w-10 h-10 rounded-full bg-neutral/70 border border-on-surface/20 hover:border-on-surface/50 flex items-center justify-center text-on-surface transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </button>
+          <div class="flex items-center gap-xs opacity-80">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCefbEIRbnUQPAKQTchwpQ6gL3JHim1lgxrgbQHhZMhRQjwHCEvmzEL8vWNSpt1OnQVXddsNMzvCeCtNuf1y8BCujBj5zeJUOYnktUmdBy3SCwwGyl7oh4bNXowqDWVt43KrvzlR-PSMvincKGHIqdCDi0xABvkOGzWB9-TI26MKuW68RzJs5Hmn0a5viHx9yDJ0F2mqPsO6i8-WjhZcFWEq-0231KRLH4SrXLlb8SOMieR9uA" alt="Repoin" class="w-5 h-5 object-contain brightness-0 invert">
+          </div>
+        </header>
+
+        <section class="flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface tracking-tight text-balance">
+            <span data-design-text-token="headline-lg">Ваш номер телефона</span>
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            <span data-design-text-token="body-md">Выберите страну и введите номер для получения кода подтверждения.</span>
+          </p>
+        </section>
+
+        <section class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Страна</span>
+            </span>
+            <button id="countrySelectorBtn" type="button" aria-haspopup="dialog" aria-expanded="false" class="w-full bg-neutral/85 hover:bg-surface/60 border border-on-surface/25 hover:border-on-surface/45 rounded-xl px-md py-3.5 flex items-center justify-between transition-colors cursor-pointer">
+              <span class="flex items-center gap-sm min-w-0">
+                <span id="selectedFlag" aria-hidden="true" class="inline-flex items-center justify-center w-6 h-4 rounded-sm overflow-hidden shrink-0">
+                  <svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="24" height="5.33" y="0" fill="#FFFFFF"></rect>
+                    <rect width="24" height="5.34" y="5.33" fill="#0039A6"></rect>
+                    <rect width="24" height="5.33" y="10.67" fill="#D52B1E"></rect>
+                  </svg>
+                </span>
+                <span id="selectedCountryName" class="font-body text-body-md text-on-surface truncate">
+                  <span data-design-text-token="body-md">Россия</span>
+                </span>
+              </span>
+              <span class="flex items-center gap-xs shrink-0">
+                <span id="selectedDialCodeBadge" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="body-sm">+7</span>
+                </span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]">expand_more</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="phoneInput" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Номер телефона</span>
+            </label>
+            <div class="w-full bg-neutral/85 border border-on-surface/25 focus-within:border-on-surface/75 rounded-xl px-md py-3.5 flex items-center gap-sm transition-colors">
+              <span id="dialCodePrefix" class="font-title text-title-lg text-on-surface tabular-nums shrink-0 pr-sm border-r border-on-surface/15">
+                <span data-design-text-token="title-lg">+7</span>
+              </span>
+              <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="999 000-00-00" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-title text-title-lg text-on-surface placeholder:text-on-surface-variant/45 tabular-nums outline-none">
+              <button id="clearPhoneBtn" type="button" aria-label="Очистить номер" hidden class="w-7 h-7 rounded-full hover:bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors shrink-0 cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant pt-xs">
+              <span data-design-text-token="body-sm">Мы отправим SMS с кодом подтверждения на этот номер.</span>
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="w-full pb-md pt-lg">
+        <button id="continueBtn" type="button" disabled class="w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-surface/80 text-text-muted border border-on-surface/10 cursor-not-allowed">
+          <span data-design-text-token="title-lg">Продолжить</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Step 3: Code Verification -->
+    <div id="stepCode" hidden class="flex-1 flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <header class="flex items-center justify-between pt-xs">
+          <button id="codeBackBtn" type="button" aria-label="Назад" class="w-10 h-10 rounded-full bg-neutral/70 border border-on-surface/20 hover:border-on-surface/50 flex items-center justify-center text-on-surface transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </button>
+          <div class="flex items-center gap-xs opacity-80">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCefbEIRbnUQPAKQTchwpQ6gL3JHim1lgxrgbQHhZMhRQjwHCEvmzEL8vWNSpt1OnQVXddsNMzvCeCtNuf1y8BCujBj5zeJUOYnktUmdBy3SCwwGyl7oh4bNXowqDWVt43KrvzlR-PSMvincKGHIqdCDi0xABvkOGzWB9-TI26MKuW68RzJs5Hmn0a5viHx9yDJ0F2mqPsO6i8-WjhZcFWEq-0231KRLH4SrXLlb8SOMieR9uA" alt="Repoin" class="w-5 h-5 object-contain brightness-0 invert">
+          </div>
+        </header>
+
+        <section class="flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface tracking-tight text-balance">
+            <span data-design-text-token="headline-lg">Введите код</span>
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            <span data-design-text-token="body-md">Мы отправили 6-значный код подтверждения на номер <span id="phoneDisplay" class="text-on-surface tabular-nums">+7 999 000-00-00</span>.</span>
+          </p>
+        </section>
+
+        <section class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Код из SMS</span>
+            </span>
+            <div id="otpGrid" class="grid grid-cols-6 gap-sm" role="group" aria-label="Код подтверждения" aria-invalid="false">
+              <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Цифра 1" class="otp-input w-full h-14 rounded-xl bg-neutral/85 border border-on-surface/25 focus:border-on-surface/80 focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 2" class="otp-input w-full h-14 rounded-xl bg-neutral/85 border border-on-surface/25 focus:border-on-surface/80 focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 3" class="otp-input w-full h-14 rounded-xl bg-neutral/85 border border-on-surface/25 focus:border-on-surface/80 focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 4" class="otp-input w-full h-14 rounded-xl bg-neutral/85 border border-on-surface/25 focus:border-on-surface/80 focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 5" class="otp-input w-full h-14 rounded-xl bg-neutral/85 border border-on-surface/25 focus:border-on-surface/80 focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 6" class="otp-input w-full h-14 rounded-xl bg-neutral/85 border border-on-surface/25 focus:border-on-surface/80 focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors">
+            </div>
+
+            <div id="errorMessage" role="alert" hidden class="mt-xs bg-neutral border border-error/40 rounded-xl px-md py-3 flex items-center gap-sm font-body text-body-sm text-error">
+              <span class="material-symbols-outlined text-[18px] shrink-0">error</span>
+              <span data-design-text-token="body-sm">Неверный код. Проверьте цифры и попробуйте снова.</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-xs">
+            <p id="resendCountdown" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="body-sm">Отправить повторно через <span id="timerText">0:45</span></span>
+            </p>
+            <button id="resendBtn" type="button" hidden class="font-body text-body-sm text-on-surface hover:text-on-surface-variant underline underline-offset-4 transition-colors cursor-pointer">
+              <span data-design-text-token="body-sm">Отправить код повторно</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="w-full pb-md pt-lg">
+        <button id="verifyBtn" type="button" disabled class="w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-surface/80 text-text-muted border border-on-surface/10 cursor-not-allowed">
+          <span data-design-text-token="title-lg">Подтвердить</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Step 4: Profile Setup -->
+    <div id="stepProfile" hidden class="flex-1 flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-lg">
+        <header class="flex items-center justify-between pt-xs">
+          <button id="profileBackBtn" type="button" aria-label="Назад" class="w-10 h-10 rounded-full bg-neutral/70 border border-on-surface/20 hover:border-on-surface/50 flex items-center justify-center text-on-surface transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </button>
+          <div class="flex items-center gap-xs opacity-80">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCefbEIRbnUQPAKQTchwpQ6gL3JHim1lgxrgbQHhZMhRQjwHCEvmzEL8vWNSpt1OnQVXddsNMzvCeCtNuf1y8BCujBj5zeJUOYnktUmdBy3SCwwGyl7oh4bNXowqDWVt43KrvzlR-PSMvincKGHIqdCDi0xABvkOGzWB9-TI26MKuW68RzJs5Hmn0a5viHx9yDJ0F2mqPsO6i8-WjhZcFWEq-0231KRLH4SrXLlb8SOMieR9uA" alt="Repoin" class="w-5 h-5 object-contain brightness-0 invert">
+          </div>
+        </header>
+
+        <section class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-lg text-on-surface tracking-tight text-balance">
+            <span data-design-text-token="headline-lg">Ваш профиль</span>
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            <span data-design-text-token="body-md">Добавьте фото, имя и юзернейм, чтобы другие могли вас найти.</span>
+          </p>
+        </section>
+
+        <section class="flex flex-col items-center gap-sm pt-xs">
+          <div class="relative">
+            <button id="avatarPickerBtn" type="button" aria-label="Выбрать фото профиля" class="w-24 h-24 rounded-full bg-neutral/85 hover:bg-surface/60 border border-on-surface/25 hover:border-on-surface/50 flex items-center justify-center overflow-hidden transition-colors cursor-pointer relative group">
+              <img id="avatarPreview" src alt="Фото профиля" hidden class="w-full h-full object-cover">
+              <div id="avatarAuto" hidden class="w-full h-full flex items-center justify-center select-none">
+                <span id="avatarInitials" class="font-headline text-[34px] leading-none text-white tracking-tight"></span>
+              </div>
+              <span id="avatarPlaceholderIcon" class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-on-surface transition-colors">person</span>
+            </button>
+            <button id="avatarCameraBadge" type="button" aria-label="Загрузить фото" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-on-surface text-neutral flex items-center justify-center shadow-md cursor-pointer border border-neutral">
+              <span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+            </button>
+          </div>
+          <input id="avatarFileInput" type="file" accept="image/*" hidden>
+          <div class="flex items-center gap-md">
+            <button id="choosePhotoTextBtn" type="button" class="font-body text-body-sm text-on-surface hover:text-on-surface-variant transition-colors cursor-pointer">
+              <span data-design-text-token="body-sm">Выбрать фото</span>
+            </button>
+            <button id="removePhotoBtn" type="button" hidden class="font-body text-body-sm text-error hover:text-error/80 transition-colors cursor-pointer">
+              <span data-design-text-token="body-sm">Удалить</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="nameInput" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Имя</span>
+            </label>
+            <div class="w-full bg-neutral/85 border border-on-surface/25 focus-within:border-on-surface/75 rounded-xl px-md py-3 flex items-center gap-sm transition-colors">
+              <input id="nameInput" type="text" maxlength="40" autocomplete="given-name" placeholder="Например, Алексей" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/45 outline-none">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="lastNameInput" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Фамилия · необязательно</span>
+            </label>
+            <div class="w-full bg-neutral/85 border border-on-surface/25 focus-within:border-on-surface/75 rounded-xl px-md py-3 flex items-center gap-sm transition-colors">
+              <input id="lastNameInput" type="text" maxlength="40" autocomplete="family-name" placeholder="Например, Смирнов" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/45 outline-none">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="usernameInput" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Юзернейм</span>
+            </label>
+            <div id="usernameFieldWrap" class="w-full bg-neutral/85 border border-on-surface/25 focus-within:border-on-surface/75 rounded-xl px-md py-3 flex items-center gap-sm transition-colors">
+              <span class="font-title text-title-lg text-on-surface-variant shrink-0 pr-sm border-r border-on-surface/15">
+                <span data-design-text-token="title-lg">@</span>
+              </span>
+              <input id="usernameInput" type="text" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="alexey_repoin" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/45 outline-none">
+            </div>
+            <p id="usernameHint" class="font-body text-body-sm text-on-surface-variant">
+              <span data-design-text-token="body-sm">От 3 символов: латиница, цифры и _</span>
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="bioInput" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+                <span data-design-text-token="label-sm">О себе · необязательно</span>
+              </label>
+              <span id="bioCounter" class="font-label text-label-sm text-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-sm">0 / 120</span>
+              </span>
+            </div>
+            <div class="w-full bg-neutral/85 border border-on-surface/25 focus-within:border-on-surface/75 rounded-xl px-md py-3 transition-colors">
+              <textarea id="bioInput" rows="2" maxlength="120" placeholder="Расскажите немного о себе..." class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/45 outline-none resize-none"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="dobInput" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Дата рождения · необязательно</span>
+            </label>
+            <div class="w-full bg-neutral/85 border border-on-surface/25 focus-within:border-on-surface/75 rounded-xl px-md py-3 flex items-center gap-sm transition-colors">
+              <input id="dobInput" type="date" style="color-scheme: dark;" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-on-surface tabular-nums outline-none">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="w-full pb-md pt-lg">
+        <button id="finishBtn" type="button" disabled class="w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-surface/80 text-text-muted border border-on-surface/10 cursor-not-allowed">
+          <span data-design-text-token="title-lg">Завершить регистрацию</span>
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Country Picker Modal -->
+  <div id="countryModal" role="dialog" aria-modal="true" aria-labelledby="countryModalTitle" hidden class="fixed inset-0 z-50 bg-neutral/80 backdrop-blur-md flex flex-col justify-end sm:justify-center items-center">
+    <div class="w-full max-w-[390px] bg-neutral border-t sm:border border-on-surface/20 rounded-t-xl sm:rounded-xl max-h-[689px] flex flex-col overflow-hidden shadow-2xl" data-stitch-vh="max-h-[689px]===max-h-[78vh]">
+      <div class="px-lg py-md border-b border-on-surface/15 flex items-center justify-between">
+        <h2 id="countryModalTitle" class="font-title text-title-lg text-on-surface">
+          <span data-design-text-token="title-lg">Выберите страну</span>
+        </h2>
+        <button id="closeCountryModalBtn" type="button" aria-label="Закрыть" class="w-9 h-9 rounded-full hover:bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="px-lg py-sm border-b border-on-surface/10">
+        <div class="w-full bg-surface/50 border border-on-surface/15 focus-within:border-on-surface/50 rounded-xl px-md py-2.5 flex items-center gap-sm transition-colors">
+          <span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+          <input id="countrySearchInput" type="text" placeholder="Поиск страны или кода" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/50 outline-none">
+        </div>
+      </div>
+
+      <div id="countryList" class="overflow-y-auto divide-y divide-on-surface/10 py-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('gl-canvas');
+      const gl = canvas ? canvas.getContext('webgl') : null;
+
+      if (gl) {
+        const vsSource = `
+          attribute vec2 position;
+          varying vec2 v_texCoord;
+          void main() {
+            v_texCoord = position * 0.5 + 0.5;
+            v_texCoord.y = 1.0 - v_texCoord.y;
+            gl_Position = vec4(position, 0.0, 1.0);
+          }
+        `;
+
+        const fsSource = `
+          precision highp float;
+          uniform float u_time;
+          uniform vec2 u_resolution;
+          varying vec2 v_texCoord;
+
+          void main() {
+            vec2 uv = v_texCoord;
+            vec3 bgBase = vec3(0.025, 0.027, 0.032);
+            vec3 waveDeep = vec3(0.075, 0.080, 0.092);
+            vec3 waveMid = vec3(0.165, 0.175, 0.195);
+            vec3 waveSilk = vec3(0.30, 0.32, 0.35);
+
+            vec2 p = uv * 2.0 - 1.0;
+            p.x *= u_resolution.x / max(u_resolution.y, 1.0);
+
+            float t = u_time * 0.32;
+
+            // Calm domain-warped silk waves
+            vec2 q = vec2(
+              sin(p.x * 1.1 + t * 0.9) * cos(p.y * 0.9 - t * 0.6),
+              cos(p.x * 0.8 - t * 0.7) * sin(p.y * 1.2 + t * 0.5)
+            );
+            float w1 = sin((p.x + q.x * 0.45) * 1.6 + (p.y + q.y * 0.35) * 1.2 + t);
+            float w2 = cos((p.y - q.y * 0.4) * 1.9 - p.x * 0.9 - t * 0.8);
+            float w3 = sin((p.x - p.y) * 1.3 + q.x * 0.6 + t * 0.6);
+
+            float ribbon = smoothstep(-0.2, 0.95, (w1 * 0.5 + w2 * 0.35 + w3 * 0.25));
+            float crest = pow(max(0.0, sin(w1 * 1.8 + w2 * 1.2 + t * 0.5)), 5.0);
+
+            // Soft breathing ambient halo behind the logo/hero
+            float dist = distance(uv, vec2(0.5, 0.38));
+            float ambientMask = smoothstep(1.45, 0.1, dist);
+
+            vec3 finalColor = bgBase;
+            finalColor = mix(finalColor, waveDeep, smoothstep(-0.6, 0.8, w1 + w2 * 0.5) * 0.85);
+            finalColor = mix(finalColor, waveMid, ribbon * 0.65 * (0.45 + 0.55 * ambientMask));
+            finalColor += waveSilk * crest * 0.28 * (0.35 + 0.65 * ambientMask);
+
+            // Subtle vignette to frame the edges calmly
+            float vignette = smoothstep(1.35, 0.35, length(uv - 0.5) * 1.35);
+            finalColor *= (0.72 + 0.28 * vignette);
+
+            gl_FragColor = vec4(finalColor, 1.0);
+          }
+        `;
+
+        function compileShader(type, source) {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          return shader;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+        const posLoc = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLoc = gl.getUniformLocation(program, 'u_time');
+        const resLoc = gl.getUniformLocation(program, 'u_resolution');
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        const start = performance.now();
+        function render(now) {
+          gl.uniform1f(timeLoc, (now - start) * 0.001);
+          gl.uniform2f(resLoc, canvas.width, canvas.height);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+      }
+
+      // In-page multi-step navigation
+      const stepWelcome = document.getElementById('stepWelcome');
+      const stepPhone = document.getElementById('stepPhone');
+      const stepCode = document.getElementById('stepCode');
+      const stepProfile = document.getElementById('stepProfile');
+      const STEP_ORDER = [stepWelcome, stepPhone, stepCode, stepProfile];
+      const STEP_TRANSITION_CLASSES = [
+        'step-enter-forward',
+        'step-exit-forward',
+        'step-enter-back',
+        'step-exit-back'
+      ];
+      let currentStep = stepWelcome;
+      let transitionToken = 0;
+
+      function clearStepAnimClasses(el) {
+        STEP_TRANSITION_CLASSES.forEach(function (cls) {
+          el.classList.remove(cls);
+        });
+      }
+
+      function showStep(nextStep, onEntered) {
+        if (!nextStep || nextStep === currentStep) {
+          if (typeof onEntered === 'function') onEntered();
+          return;
+        }
+        const token = ++transitionToken;
+        const prevStep = currentStep;
+        const prevIdx = STEP_ORDER.indexOf(prevStep);
+        const nextIdx = STEP_ORDER.indexOf(nextStep);
+        const isBack = prevIdx !== -1 && nextIdx !== -1 && nextIdx < prevIdx;
+        currentStep = nextStep;
+
+        STEP_ORDER.forEach(clearStepAnimClasses);
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+          STEP_ORDER.forEach(function (el) {
+            el.hidden = el !== nextStep;
+          });
+          window.scrollTo(0, 0);
+          if (typeof onEntered === 'function') onEntered();
+          return;
+        }
+
+        prevStep.classList.add(isBack ? 'step-exit-back' : 'step-exit-forward');
+
+        setTimeout(function () {
+          if (token !== transitionToken) return;
+          STEP_ORDER.forEach(function (el) {
+            clearStepAnimClasses(el);
+            el.hidden = el !== nextStep;
+          });
+          window.scrollTo(0, 0);
+          nextStep.classList.add(isBack ? 'step-enter-back' : 'step-enter-forward');
+          if (typeof onEntered === 'function') {
+            requestAnimationFrame(onEntered);
+          }
+          setTimeout(function () {
+            if (token !== transitionToken) return;
+            clearStepAnimClasses(nextStep);
+          }, 270);
+        }, 160);
+      }
+
+      let authMode = 'register';
+
+      ['registerBtn', 'loginBtn'].forEach(function (id) {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener('click', function () {
+            authMode = id === 'registerBtn' ? 'register' : 'login';
+            btn.style.transform = 'scale(0.97)';
+            setTimeout(function () {
+              btn.style.transform = '';
+              showStep(stepPhone, function () {
+                phoneInput.focus();
+              });
+            }, 120);
+          });
+        }
+      });
+
+      // Country & Phone Masking Logic
+      const COUNTRIES = [
+        {
+          code: 'RU',
+          name: 'Россия',
+          dialCode: '+7',
+          mask: '000 000-00-00',
+          placeholder: '999 000-00-00',
+          maxDigits: 10,
+          flagSvg: '<svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="5.33" y="0" fill="#FFFFFF"/><rect width="24" height="5.34" y="5.33" fill="#0039A6"/><rect width="24" height="5.33" y="10.67" fill="#D52B1E"/></svg>'
+        },
+        {
+          code: 'US',
+          name: 'США',
+          dialCode: '+1',
+          mask: '(000) 000-0000',
+          placeholder: '(555) 000-0000',
+          maxDigits: 10,
+          flagSvg: '<svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#FFFFFF"/><rect width="24" height="1.23" y="0" fill="#B22234"/><rect width="24" height="1.23" y="2.46" fill="#B22234"/><rect width="24" height="1.23" y="4.92" fill="#B22234"/><rect width="24" height="1.23" y="7.38" fill="#B22234"/><rect width="24" height="1.23" y="9.85" fill="#B22234"/><rect width="24" height="1.23" y="12.31" fill="#B22234"/><rect width="24" height="1.23" y="14.77" fill="#B22234"/><rect width="10.5" height="8.61" fill="#3C3B6E"/><circle cx="2" cy="2" r="0.55" fill="#FFFFFF"/><circle cx="4.2" cy="2" r="0.55" fill="#FFFFFF"/><circle cx="6.4" cy="2" r="0.55" fill="#FFFFFF"/><circle cx="8.6" cy="2" r="0.55" fill="#FFFFFF"/><circle cx="3.1" cy="3.6" r="0.55" fill="#FFFFFF"/><circle cx="5.3" cy="3.6" r="0.55" fill="#FFFFFF"/><circle cx="7.5" cy="3.6" r="0.55" fill="#FFFFFF"/><circle cx="2" cy="5.2" r="0.55" fill="#FFFFFF"/><circle cx="4.2" cy="5.2" r="0.55" fill="#FFFFFF"/><circle cx="6.4" cy="5.2" r="0.55" fill="#FFFFFF"/><circle cx="8.6" cy="5.2" r="0.55" fill="#FFFFFF"/><circle cx="3.1" cy="6.8" r="0.55" fill="#FFFFFF"/><circle cx="5.3" cy="6.8" r="0.55" fill="#FFFFFF"/><circle cx="7.5" cy="6.8" r="0.55" fill="#FFFFFF"/></svg>'
+        },
+        {
+          code: 'GB',
+          name: 'Великобритания',
+          dialCode: '+44',
+          mask: '0000 000000',
+          placeholder: '7700 900077',
+          maxDigits: 10,
+          flagSvg: '<svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6"/><path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/></svg>'
+        },
+        {
+          code: 'DE',
+          name: 'Германия',
+          dialCode: '+49',
+          mask: '000 0000000',
+          placeholder: '151 2345678',
+          maxDigits: 10,
+          flagSvg: '<svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="5.33" y="0" fill="#000000"/><rect width="24" height="5.34" y="5.33" fill="#DD0000"/><rect width="24" height="5.33" y="10.67" fill="#FFCE00"/></svg>'
+        },
+        {
+          code: 'FR',
+          name: 'Франция',
+          dialCode: '+33',
+          mask: '0 00 00 00 00',
+          placeholder: '6 12 34 56 78',
+          maxDigits: 9,
+          flagSvg: '<svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="16" x="0" fill="#0055A4"/><rect width="8" height="16" x="8" fill="#FFFFFF"/><rect width="8" height="16" x="16" fill="#EF4135"/></svg>'
+        },
+        {
+          code: 'IT',
+          name: 'Италия',
+          dialCode: '+39',
+          mask: '000 000 0000',
+          placeholder: '312 345 6789',
+          maxDigits: 10,
+          flagSvg: '<svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="16" x="0" fill="#009246"/><rect width="8" height="16" x="8" fill="#FFFFFF"/><rect width="8" height="16" x="16" fill="#CE2B37"/></svg>'
+        },
+        {
+          code: 'ES',
+          name: 'Испания',
+          dialCode: '+34',
+          mask: '000 00 00 00',
+          placeholder: '612 34 56 78',
+          maxDigits: 9,
+          flagSvg: '<svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="4" y="0" fill="#AA151B"/><rect width="24" height="8" y="4" fill="#F1BF00"/><rect width="24" height="4" y="12" fill="#AA151B"/><rect x="5.5" y="6" width="2.5" height="4" rx="1" fill="#AA151B"/></svg>'
+        }
+      ];
+
+      let currentCountry = COUNTRIES[0];
+      const countrySelectorBtn = document.getElementById('countrySelectorBtn');
+      const selectedFlag = document.getElementById('selectedFlag');
+      const selectedCountryName = document.getElementById('selectedCountryName');
+      const selectedDialCodeBadge = document.getElementById('selectedDialCodeBadge');
+      const dialCodePrefix = document.getElementById('dialCodePrefix');
+      const phoneInput = document.getElementById('phoneInput');
+      const clearPhoneBtn = document.getElementById('clearPhoneBtn');
+      const continueBtn = document.getElementById('continueBtn');
+      const phoneBackBtn = document.getElementById('phoneBackBtn');
+      const countryModal = document.getElementById('countryModal');
+      const closeCountryModalBtn = document.getElementById('closeCountryModalBtn');
+      const countrySearchInput = document.getElementById('countrySearchInput');
+      const countryList = document.getElementById('countryList');
+
+      function applyMask(rawDigits, mask) {
+        if (!rawDigits) return '';
+        let result = '';
+        let digitIdx = 0;
+        for (let i = 0; i < mask.length && digitIdx < rawDigits.length; i++) {
+          if (mask[i] === '0') {
+            result += rawDigits[digitIdx++];
+          } else {
+            result += mask[i];
+          }
+        }
+        return result;
+      }
+
+      function getDigits(value) {
+        return value.replace(/\D/g, '');
+      }
+
+      function updateFormState() {
+        const digits = getDigits(phoneInput.value).slice(0, currentCountry.maxDigits);
+        phoneInput.value = applyMask(digits, currentCountry.mask);
+        clearPhoneBtn.hidden = digits.length === 0;
+
+        const isValid = digits.length === currentCountry.maxDigits;
+        continueBtn.disabled = !isValid;
+
+        if (isValid) {
+          continueBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-on-surface hover:bg-on-surface/90 text-neutral border border-transparent cursor-pointer shadow-lg active:scale-[0.98]';
+        } else {
+          continueBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-surface/80 text-text-muted border border-on-surface/10 cursor-not-allowed';
+        }
+      }
+
+      function selectCountry(country) {
+        currentCountry = country;
+        selectedFlag.innerHTML = country.flagSvg;
+        selectedCountryName.querySelector('span').textContent = country.name;
+        selectedDialCodeBadge.querySelector('span').textContent = country.dialCode;
+        dialCodePrefix.querySelector('span').textContent = country.dialCode;
+        phoneInput.placeholder = country.placeholder;
+        updateFormState();
+        closeModal();
+        phoneInput.focus();
+      }
+
+      function renderCountryList(filterText) {
+        const q = (filterText || '').trim().toLowerCase();
+        const filtered = COUNTRIES.filter(function (c) {
+          return c.name.toLowerCase().includes(q) || c.dialCode.includes(q);
+        });
+        countryList.innerHTML = '';
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'px-lg py-xl text-center font-body text-body-sm text-on-surface-variant';
+          empty.textContent = 'Страна не найдена';
+          countryList.appendChild(empty);
+          return;
+        }
+        filtered.forEach(function (country) {
+          const isSelected = country.code === currentCountry.code;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'w-full px-lg py-3.5 flex items-center justify-between hover:bg-surface/60 transition-colors cursor-pointer text-left';
+          const left = document.createElement('span');
+          left.className = 'flex items-center gap-sm min-w-0';
+          const flagWrap = document.createElement('span');
+          flagWrap.setAttribute('aria-hidden', 'true');
+          flagWrap.className = 'inline-flex items-center justify-center w-6 h-4 rounded-sm overflow-hidden shrink-0';
+          flagWrap.innerHTML = country.flagSvg;
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'font-body text-body-md text-on-surface truncate';
+          nameSpan.textContent = country.name;
+          left.appendChild(flagWrap);
+          left.appendChild(nameSpan);
+          const right = document.createElement('span');
+          right.className = 'flex items-center gap-sm shrink-0';
+          const codeSpan = document.createElement('span');
+          codeSpan.className = 'font-body text-body-sm text-on-surface-variant tabular-nums';
+          codeSpan.textContent = country.dialCode;
+          right.appendChild(codeSpan);
+          if (isSelected) {
+            const checkIcon = document.createElement('span');
+            checkIcon.className = 'material-symbols-outlined text-on-surface text-[18px]';
+            checkIcon.textContent = 'check';
+            right.appendChild(checkIcon);
+          }
+          row.appendChild(left);
+          row.appendChild(right);
+          row.addEventListener('click', function () {
+            selectCountry(country);
+          });
+          countryList.appendChild(row);
+        });
+      }
+
+      function openModal() {
+        countrySearchInput.value = '';
+        renderCountryList('');
+        countryModal.hidden = false;
+        countrySelectorBtn.setAttribute('aria-expanded', 'true');
+        setTimeout(function () {
+          countrySearchInput.focus();
+        }, 50);
+      }
+
+      function closeModal() {
+        countryModal.hidden = true;
+        countrySelectorBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      countrySelectorBtn.addEventListener('click', openModal);
+      closeCountryModalBtn.addEventListener('click', closeModal);
+      countryModal.addEventListener('click', function (e) {
+        if (e.target === countryModal) closeModal();
+      });
+      countrySearchInput.addEventListener('input', function () {
+        renderCountryList(countrySearchInput.value);
+      });
+      phoneInput.addEventListener('input', updateFormState);
+      clearPhoneBtn.addEventListener('click', function () {
+        phoneInput.value = '';
+        updateFormState();
+        phoneInput.focus();
+      });
+      phoneBackBtn.addEventListener('click', function () {
+        showStep(stepWelcome);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !countryModal.hidden) closeModal();
+      });
+
+      // Step 3: OTP Code Verification Logic
+      const VALID_CODE = '000000';
+      const otpGrid = document.getElementById('otpGrid');
+      const otpInputs = Array.prototype.slice.call(document.querySelectorAll('#stepCode .otp-input'));
+      const errorMessage = document.getElementById('errorMessage');
+      const verifyBtn = document.getElementById('verifyBtn');
+      const resendCountdown = document.getElementById('resendCountdown');
+      const timerText = document.getElementById('timerText');
+      const resendBtn = document.getElementById('resendBtn');
+      const codeBackBtn = document.getElementById('codeBackBtn');
+      const phoneDisplay = document.getElementById('phoneDisplay');
+
+      let secondsLeft = 45;
+      let timerId = null;
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return m + ':' + (s < 10 ? '0' + s : s);
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        secondsLeft = 45;
+        timerText.textContent = formatTime(secondsLeft);
+        resendCountdown.hidden = false;
+        resendBtn.hidden = true;
+        timerId = setInterval(function () {
+          secondsLeft -= 1;
+          if (secondsLeft <= 0) {
+            clearInterval(timerId);
+            resendCountdown.hidden = true;
+            resendBtn.hidden = false;
+          } else {
+            timerText.textContent = formatTime(secondsLeft);
+          }
+        }, 1000);
+      }
+
+      function clearErrorState() {
+        errorMessage.hidden = true;
+        otpGrid.setAttribute('aria-invalid', 'false');
+        otpInputs.forEach(function (el) {
+          el.className = 'otp-input w-full h-14 rounded-xl bg-neutral/85 border border-on-surface/25 focus:border-on-surface/80 focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors';
+        });
+      }
+
+      function showErrorState() {
+        errorMessage.hidden = false;
+        otpGrid.setAttribute('aria-invalid', 'true');
+        otpGrid.classList.remove('animate-shake');
+        void otpGrid.offsetWidth;
+        otpGrid.classList.add('animate-shake');
+        otpInputs.forEach(function (el) {
+          el.className = 'otp-input w-full h-14 rounded-xl bg-error/10 border border-error focus:border-error focus:ring-0 text-center font-headline text-headline-sm text-on-surface tabular-nums outline-none transition-colors';
+        });
+      }
+
+      function getEnteredCode() {
+        return otpInputs.map(function (el) { return el.value; }).join('');
+      }
+
+      function updateVerifyButton() {
+        const code = getEnteredCode();
+        const isComplete = code.length === otpInputs.length;
+        verifyBtn.disabled = !isComplete;
+        verifyBtn.querySelector('span').textContent = 'Подтвердить';
+        if (isComplete) {
+          verifyBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-on-surface hover:bg-on-surface/90 text-neutral border border-transparent cursor-pointer shadow-lg active:scale-[0.98]';
+        } else {
+          verifyBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-surface/80 text-text-muted border border-on-surface/10 cursor-not-allowed';
+        }
+      }
+
+      continueBtn.addEventListener('click', function () {
+        if (continueBtn.disabled) return;
+        const fullPhone = currentCountry.dialCode + ' ' + phoneInput.value.trim();
+        phoneDisplay.textContent = fullPhone;
+        continueBtn.style.transform = 'scale(0.98)';
+        setTimeout(function () {
+          continueBtn.style.transform = '';
+          otpInputs.forEach(function (el) { el.value = ''; });
+          clearErrorState();
+          updateVerifyButton();
+          startTimer();
+          showStep(stepCode, function () {
+            otpInputs[0].focus();
+          });
+        }, 120);
+      });
+
+      codeBackBtn.addEventListener('click', function () {
+        clearInterval(timerId);
+        showStep(stepPhone);
+      });
+
+      resendBtn.addEventListener('click', function () {
+        clearErrorState();
+        otpInputs.forEach(function (el) { el.value = ''; });
+        updateVerifyButton();
+        startTimer();
+        otpInputs[0].focus();
+      });
+
+      otpInputs.forEach(function (input, idx) {
+        input.addEventListener('input', function (e) {
+          clearErrorState();
+          const digits = e.target.value.replace(/\D/g, '');
+          if (!digits) {
+            e.target.value = '';
+            updateVerifyButton();
+            return;
+          }
+          if (digits.length > 1) {
+            for (let i = 0; i < digits.length && idx + i < otpInputs.length; i++) {
+              otpInputs[idx + i].value = digits[i];
+            }
+            const nextIdx = Math.min(idx + digits.length, otpInputs.length - 1);
+            otpInputs[nextIdx].focus();
+          } else {
+            e.target.value = digits;
+            if (idx < otpInputs.length - 1) {
+              otpInputs[idx + 1].focus();
+            }
+          }
+          updateVerifyButton();
+        });
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace') {
+            clearErrorState();
+            if (!e.target.value && idx > 0) {
+              otpInputs[idx - 1].value = '';
+              otpInputs[idx - 1].focus();
+              updateVerifyButton();
+              e.preventDefault();
+            }
+          } else if (e.key === 'ArrowLeft' && idx > 0) {
+            otpInputs[idx - 1].focus();
+            e.preventDefault();
+          } else if (e.key === 'ArrowRight' && idx < otpInputs.length - 1) {
+            otpInputs[idx + 1].focus();
+            e.preventDefault();
+          }
+        });
+
+        input.addEventListener('paste', function (e) {
+          e.preventDefault();
+          clearErrorState();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+          if (!pasted) return;
+          for (let i = 0; i < pasted.length && idx + i < otpInputs.length; i++) {
+            otpInputs[idx + i].value = pasted[i];
+          }
+          const nextIdx = Math.min(idx + pasted.length, otpInputs.length - 1);
+          otpInputs[nextIdx].focus();
+          updateVerifyButton();
+        });
+      });
+
+      verifyBtn.addEventListener('click', function () {
+        if (verifyBtn.disabled) return;
+        const code = getEnteredCode();
+        verifyBtn.style.transform = 'scale(0.98)';
+        setTimeout(function () {
+          verifyBtn.style.transform = '';
+          if (code === VALID_CODE) {
+            clearErrorState();
+            clearInterval(timerId);
+            verifyBtn.querySelector('span').textContent = authMode === 'register' ? 'Код подтверждён' : 'Вход выполнен';
+            verifyBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-success text-neutral border border-transparent cursor-default shadow-lg';
+            if (authMode === 'register') {
+              setTimeout(function () {
+                showStep(stepProfile, function () {
+                  nameInput.focus();
+                });
+              }, 350);
+            }
+          } else {
+            showErrorState();
+          }
+        }, 150);
+      });
+
+      // Step 4: Profile Setup Logic
+      const profileBackBtn = document.getElementById('profileBackBtn');
+      const avatarPickerBtn = document.getElementById('avatarPickerBtn');
+      const avatarCameraBadge = document.getElementById('avatarCameraBadge');
+      const choosePhotoTextBtn = document.getElementById('choosePhotoTextBtn');
+      const removePhotoBtn = document.getElementById('removePhotoBtn');
+      const avatarFileInput = document.getElementById('avatarFileInput');
+      const avatarPreview = document.getElementById('avatarPreview');
+      const avatarAuto = document.getElementById('avatarAuto');
+      const avatarInitials = document.getElementById('avatarInitials');
+      const avatarPlaceholderIcon = document.getElementById('avatarPlaceholderIcon');
+      const nameInput = document.getElementById('nameInput');
+      const lastNameInput = document.getElementById('lastNameInput');
+      const usernameInput = document.getElementById('usernameInput');
+      const usernameFieldWrap = document.getElementById('usernameFieldWrap');
+      const usernameHint = document.getElementById('usernameHint');
+      const bioInput = document.getElementById('bioInput');
+      const bioCounter = document.getElementById('bioCounter');
+      const dobInput = document.getElementById('dobInput');
+      const finishBtn = document.getElementById('finishBtn');
+
+      const AVATAR_GRADIENTS = [
+        'linear-gradient(135deg, #E53935 0%, #C62828 100%)',
+        'linear-gradient(135deg, #FB8C00 0%, #D84315 100%)',
+        'linear-gradient(135deg, #8E24AA 0%, #5E35B1 100%)',
+        'linear-gradient(135deg, #43A047 0%, #2E7D32 100%)',
+        'linear-gradient(135deg, #00ACC1 0%, #0277BD 100%)',
+        'linear-gradient(135deg, #1E88E5 0%, #1565C0 100%)',
+        'linear-gradient(135deg, #D81B60 0%, #AD1457 100%)'
+      ];
+      let hasCustomAvatar = false;
+
+      function getAutoAvatarData() {
+        const first = nameInput.value.trim();
+        const last = lastNameInput.value.trim();
+        if (!first) return null;
+        const initials = first.charAt(0).toUpperCase() + (last ? last.charAt(0).toUpperCase() : '');
+        const seed = (first + (last ? ' ' + last : '')).toLowerCase();
+        let hash = 0;
+        for (let i = 0; i < seed.length; i++) {
+          hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+          hash |= 0;
+        }
+        const gradient = AVATAR_GRADIENTS[Math.abs(hash) % AVATAR_GRADIENTS.length];
+        return { initials: initials, gradient: gradient };
+      }
+
+      function updateAvatarDisplay() {
+        if (hasCustomAvatar) {
+          avatarPreview.hidden = false;
+          avatarAuto.hidden = true;
+          avatarPlaceholderIcon.hidden = true;
+          removePhotoBtn.hidden = false;
+          return;
+        }
+        const autoData = getAutoAvatarData();
+        if (autoData) {
+          avatarPreview.hidden = true;
+          avatarAuto.hidden = false;
+          avatarAuto.style.background = autoData.gradient;
+          avatarInitials.textContent = autoData.initials;
+          avatarPlaceholderIcon.hidden = true;
+          removePhotoBtn.hidden = true;
+        } else {
+          avatarPreview.hidden = true;
+          avatarAuto.hidden = true;
+          avatarPlaceholderIcon.hidden = false;
+          removePhotoBtn.hidden = true;
+        }
+      }
+
+      profileBackBtn.addEventListener('click', function () {
+        showStep(stepCode);
+      });
+
+      function openAvatarPicker() {
+        avatarFileInput.click();
+      }
+      avatarPickerBtn.addEventListener('click', openAvatarPicker);
+      avatarCameraBadge.addEventListener('click', openAvatarPicker);
+      choosePhotoTextBtn.addEventListener('click', openAvatarPicker);
+
+      avatarFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          hasCustomAvatar = true;
+          avatarPreview.src = ev.target.result;
+          updateAvatarDisplay();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removePhotoBtn.addEventListener('click', function () {
+        hasCustomAvatar = false;
+        avatarFileInput.value = '';
+        avatarPreview.src = '';
+        updateAvatarDisplay();
+      });
+
+      const TAKEN_USERNAMES = [
+        'google', 'repoin', 'nvidia', 'apple', 'telegram', 'openai',
+        'meta', 'microsoft', 'amazon', 'yandex', 'vk', 'durov',
+        'admin', 'support', 'official', 'security', 'bot', 'news'
+      ];
+
+      function validateProfileForm() {
+        const nameValid = nameInput.value.trim().length > 0;
+        const rawUser = usernameInput.value.toLowerCase().replace(/[^a-z0-9_]/g, '');
+        if (usernameInput.value !== rawUser) {
+          usernameInput.value = rawUser;
+        }
+        const hintSpan = usernameHint.querySelector('span');
+        let userValid = false;
+        if (rawUser.length === 0) {
+          usernameFieldWrap.className = 'w-full bg-neutral/85 border border-on-surface/25 focus-within:border-on-surface/75 rounded-xl px-md py-3 flex items-center gap-sm transition-colors';
+          usernameHint.className = 'font-body text-body-sm text-on-surface-variant';
+          hintSpan.textContent = 'От 3 символов: латиница, цифры и _';
+        } else if (rawUser.length < 3) {
+          usernameFieldWrap.className = 'w-full bg-neutral/85 border border-error focus-within:border-error rounded-xl px-md py-3 flex items-center gap-sm transition-colors';
+          usernameHint.className = 'font-body text-body-sm text-error';
+          hintSpan.textContent = 'Минимум 3 символа';
+        } else if (TAKEN_USERNAMES.indexOf(rawUser) !== -1) {
+          usernameFieldWrap.className = 'w-full bg-neutral/85 border border-error focus-within:border-error rounded-xl px-md py-3 flex items-center gap-sm transition-colors';
+          usernameHint.className = 'font-body text-body-sm text-error';
+          hintSpan.textContent = '@' + rawUser + ' занято';
+        } else {
+          userValid = true;
+          usernameFieldWrap.className = 'w-full bg-neutral/85 border border-on-surface/40 focus-within:border-on-surface/75 rounded-xl px-md py-3 flex items-center gap-sm transition-colors';
+          usernameHint.className = 'font-body text-body-sm text-success';
+          hintSpan.textContent = '@' + rawUser + ' свободен';
+        }
+
+        const ready = nameValid && userValid;
+        finishBtn.disabled = !ready;
+        finishBtn.querySelector('span').textContent = 'Завершить регистрацию';
+        if (ready) {
+          finishBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-on-surface hover:bg-on-surface/90 text-neutral border border-transparent cursor-pointer shadow-lg active:scale-[0.98]';
+        } else {
+          finishBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-surface/80 text-text-muted border border-on-surface/10 cursor-not-allowed';
+        }
+      }
+
+      nameInput.addEventListener('input', function () {
+        updateAvatarDisplay();
+        validateProfileForm();
+      });
+      lastNameInput.addEventListener('input', updateAvatarDisplay);
+      usernameInput.addEventListener('input', validateProfileForm);
+      bioInput.addEventListener('input', function () {
+        bioCounter.querySelector('span').textContent = bioInput.value.length + ' / 120';
+      });
+
+      finishBtn.addEventListener('click', function () {
+        if (finishBtn.disabled) return;
+        const autoAvatar = hasCustomAvatar ? null : getAutoAvatarData();
+        try {
+          sessionStorage.setItem('repoin_profile', JSON.stringify({
+            name: nameInput.value.trim(),
+            lastName: lastNameInput.value.trim(),
+            username: usernameInput.value.trim(),
+            bio: bioInput.value.trim(),
+            dob: dobInput.value,
+            hasCustomAvatar: hasCustomAvatar,
+            autoAvatar: autoAvatar
+          }));
+        } catch (e) {}
+        finishBtn.style.transform = 'scale(0.98)';
+        setTimeout(function () {
+          finishBtn.style.transform = '';
+          finishBtn.querySelector('span').textContent = 'Профиль создан';
+          finishBtn.className = 'w-full py-4 px-lg rounded-xl font-title text-title-lg transition-colors transition-transform duration-fast flex items-center justify-center gap-sm bg-success text-neutral border border-transparent cursor-default shadow-lg';
+        }, 150);
+      });
+    })();
+  </script>
+
+
+</body></html>
